@@ -13,37 +13,21 @@
 
     <!--change artefact id-->
     <!-- Координаты проекта -->
-    <groupId>io.hohichh.marketplace</groupId>
-    <artifactId>template</artifactId>
+    <groupId>io.uma.eventstorage</groupId>
+    <artifactId>eventstorage</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>jar</packaging> <!-- Упаковка проекта в JAR-файл -->
 
     <!--change name-->
     <!-- Информация о проекте -->
-    <name>service-template</name>
-    <description>user management app</description>
+    <name>uma-event-storage</name>
+    <description>user events management app</description>
 
     <!--    change project name!!!-->
     <!-- Свойства проекта -->
     <properties>
         <java.version>22</java.version> <!-- Версия Java, используемая в проекте -->
-        <!-- Настройки для SonarQube - платформы для анализа качества кода -->
-        <sonar.organization>marketplace-internship-project</sonar.organization>
-        <sonar.projectKey>Marketplace-internship-project_service-template</sonar.projectKey>
-        <sonar.coverage.jacoco.xmlReportPaths>
-            ${project.reporting.outputDirectory}/jacoco/jacoco.xml
-        </sonar.coverage.jacoco.xmlReportPaths>
         <org.mapstruct.version>1.5.5.Final</org.mapstruct.version> <!-- Версия MapStruct -->
-<!--        Исключение директорий для анализа sonar-->
-        <sonar.coverage.exclusions>
-            **/dto/**,
-            **/model/**,
-            **/exception/**,
-            **/config/**,
-            **/mapper/**,
-            **/security/**,
-            **/*Application.java
-        </sonar.coverage.exclusions>
     </properties>
 
     <!-- Зависимости проекта -->
@@ -117,50 +101,39 @@
             <optional>true</optional>
         </dependency>
 
-        <!-- Зависимости для тестирования -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-test</artifactId> <!-- Основной стартер для тестирования Spring Boot приложений. Включает JUnit, Mockito и другие полезные библиотеки. -->
-            <scope>test</scope> <!-- Зависимость используется только для тестирования. -->
-        </dependency>
-        <dependency>
-            <groupId>com.h2database</groupId>
-            <artifactId>h2</artifactId> <!-- Встраиваемая база данных in-memory, удобная для тестов. -->
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-simple</artifactId> <!-- Простая реализация SLF4J для логирования в тестах. -->
-            <version>2.0.7</version>
-            <scope>test</scope>
-        </dependency>
+<!--        &lt;!&ndash; Зависимости для тестирования &ndash;&gt;-->
+<!--        <dependency>-->
+<!--            <groupId>org.springframework.boot</groupId>-->
+<!--            <artifactId>spring-boot-starter-test</artifactId> &lt;!&ndash; Основной стартер для тестирования Spring Boot приложений. Включает JUnit, Mockito и другие полезные библиотеки. &ndash;&gt;-->
+<!--            <scope>test</scope> &lt;!&ndash; Зависимость используется только для тестирования. &ndash;&gt;-->
+<!--        </dependency>-->
 
-        <!-- Зависимости для интеграционного тестирования с Testcontainers -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-testcontainers</artifactId> <!-- Интеграция Testcontainers со Spring Boot. -->
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.testcontainers</groupId>
-            <artifactId>testcontainers</artifactId> <!-- Библиотека для запуска Docker-контейнеров из Java-кода, полезная для интеграционных тестов с реальными зависимостями. -->
-            <version>1.19.8</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.testcontainers</groupId>
-            <artifactId>junit-jupiter</artifactId> <!-- Интеграция Testcontainers с JUnit 5. -->
-            <version>1.19.8</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.testcontainers</groupId>
-            <artifactId>postgresql</artifactId> <!-- Модуль Testcontainers для запуска контейнеров с PostgreSQL. -->
-            <version>1.19.8</version>
-            <scope>test</scope>
-        </dependency>
+<!--        &lt;!&ndash; Зависимости для интеграционного тестирования с Testcontainers &ndash;&gt;-->
+<!--        <dependency>-->
+<!--            <groupId>org.springframework.boot</groupId>-->
+<!--            <artifactId>spring-boot-testcontainers</artifactId> &lt;!&ndash; Интеграция Testcontainers со Spring Boot. &ndash;&gt;-->
+<!--            <scope>test</scope>-->
+<!--        </dependency>-->
+<!--        <dependency>-->
+<!--            <groupId>org.testcontainers</groupId>-->
+<!--            <artifactId>testcontainers</artifactId> &lt;!&ndash; Библиотека для запуска Docker-контейнеров из Java-кода, полезная для интеграционных тестов с реальными зависимостями. &ndash;&gt;-->
+<!--            <version>1.19.8</version>-->
+<!--            <scope>test</scope>-->
+<!--        </dependency>-->
+<!--        <dependency>-->
+<!--            <groupId>org.testcontainers</groupId>-->
+<!--            <artifactId>junit-jupiter</artifactId> &lt;!&ndash; Интеграция Testcontainers с JUnit 5. &ndash;&gt;-->
+<!--            <version>1.19.8</version>-->
+<!--            <scope>test</scope>-->
+<!--        </dependency>-->
+<!--        <dependency>-->
+<!--            <groupId>org.testcontainers</groupId>-->
+<!--            <artifactId>postgresql</artifactId> &lt;!&ndash; Модуль Testcontainers для запуска контейнеров с PostgreSQL. &ndash;&gt;-->
+<!--            <version>1.19.8</version>-->
+<!--            <scope>test</scope>-->
+<!--        </dependency>-->
 
-    </dependencies>
+  </dependencies>
 
 
     <!-- Секция сборки проекта -->
@@ -193,27 +166,20 @@
                 </configuration>
             </plugin>
 
-            <!-- Плагин для запуска интеграционных тестов -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-failsafe-plugin</artifactId>
-                <version>3.5.0</version>
-                <executions>
-                    <execution>
-                        <goals>
-                            <goal>integration-test</goal> <!-- Запускает интеграционные тесты. -->
-                            <goal>verify</goal> <!-- Проверяет результаты интеграционных тестов. -->
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-
-            <!-- Плагин для интеграции с SonarQube -->
-            <plugin>
-                <groupId>org.sonarsource.scanner.maven</groupId>
-                <artifactId>sonar-maven-plugin</artifactId>
-                <version>5.0.0.4389</version>
-            </plugin>
+<!--            &lt;!&ndash; Плагин для запуска интеграционных тестов &ndash;&gt;-->
+<!--            <plugin>-->
+<!--                <groupId>org.apache.maven.plugins</groupId>-->
+<!--                <artifactId>maven-failsafe-plugin</artifactId>-->
+<!--                <version>3.5.0</version>-->
+<!--                <executions>-->
+<!--                    <execution>-->
+<!--                        <goals>-->
+<!--                            <goal>integration-test</goal> &lt;!&ndash; Запускает интеграционные тесты. &ndash;&gt;-->
+<!--                            <goal>verify</goal> &lt;!&ndash; Проверяет результаты интеграционных тестов. &ndash;&gt;-->
+<!--                        </goals>-->
+<!--                    </execution>-->
+<!--                </executions>-->
+<!--            </plugin>-->
 
             <!-- Плагин для компиляции Java-кода -->
             <plugin>
@@ -245,29 +211,6 @@
                 </configuration>
             </plugin>
 
-            <!-- Плагин для сбора информации о покрытии кода тестами -->
-            <plugin>
-                <groupId>org.jacoco</groupId>
-                <artifactId>jacoco-maven-plugin</artifactId>
-                <version>0.8.12</version>
-                <executions>
-                    <execution>
-                        <id>prepare-agent</id>
-                        <goals>
-                            <!-- Подготавливает JaCoCo агент для сбора данных о покрытии во время выполнения тестов. -->
-                            <goal>prepare-agent</goal>
-                        </goals>
-                    </execution>
-                    <execution>
-                        <id>report</id>
-                        <phase>verify</phase> <!-- Фаза жизненного цикла Maven, на которой генерируется отчет. -->
-                        <goals>
-                            <!-- Генерирует отчет о покрытии кода тестами. -->
-                            <goal>report</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
         </plugins>
     </build>
 
