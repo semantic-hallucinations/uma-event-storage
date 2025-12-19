@@ -5,49 +5,45 @@
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
 
-    <changeSet id="001-create-initial-schema" author="Hohichh">
+    <changeSet id="001-create-telegram-events-flat" author="Hohichh">
 
-        <createTable tableName="users">
+        <createTable tableName="telegram_events">
             <column name="id" type="UUID">
-                <constraints primaryKey="true" nullable="false" primaryKeyName="pk_users_id"/>
+                <constraints primaryKey="true" nullable="false" primaryKeyName="pk_telegram_events_id"/>
             </column>
-            <column name="tg_id" type="BIGINT">
-                <constraints nullable="true" unique="true" uniqueConstraintName="uk_users_tg_id"/>
-            </column>
-            <column name="profile_meta" type="JSONB"/>
-        </createTable>
 
-        <createIndex indexName="idx_users_tg_id" tableName="users">
-            <column name="tg_id"/>
-        </createIndex>
+            <column name="telegram_user_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
 
-        <createTable tableName="events">
-            <column name="id" type="UUID">
-                <constraints primaryKey="true" nullable="false" primaryKeyName="pk_events_id"/>
-            </column>
-            <column name="user_id" type="UUID">
-                <constraints nullable="false" foreignKeyName="fk_events_user_id_users_id" references="users(id)"/>
-            </column>
             <column name="initiator" type="VARCHAR(50)">
+                <constraints nullable="false"/>
             </column>
+
             <column name="type" type="VARCHAR(50)">
+                <constraints nullable="false"/>
             </column>
+
             <column name="content" type="TEXT"/>
+
             <column name="meta_data" type="JSONB"/>
-            <column name="created_at" type="TIMESTAMP"/>
+
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
         </createTable>
 
-        <createIndex indexName="idx_events_user_id" tableName="events">
-            <column name="user_id"/>
-        </createIndex>
-
-        <createIndex indexName="idx_events_user_id_created_at" tableName="events">
-            <column name="user_id"/>
+        <createIndex indexName="idx_tg_events_user_time" tableName="telegram_events">
+            <column name="telegram_user_id"/>
             <column name="created_at"/>
         </createIndex>
 
-        <createIndex indexName="idx_events_type" tableName="events">
+        <createIndex indexName="idx_tg_events_type" tableName="telegram_events">
             <column name="type"/>
+        </createIndex>
+
+        <createIndex indexName="idx_tg_events_user_id" tableName="telegram_events">
+            <column name="telegram_user_id"/>
         </createIndex>
 
     </changeSet>

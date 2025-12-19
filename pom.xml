@@ -63,14 +63,14 @@
         </dependency>
 
         <!-- Зависимости для кэширования -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-cache</artifactId> <!-- Стартер для поддержки кэширования в Spring. -->
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-data-redis</artifactId> <!-- Стартер для интеграции с Redis, используемого в качестве хранилища кэша. -->
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>org.springframework.boot</groupId>-->
+<!--            <artifactId>spring-boot-starter-cache</artifactId> &lt;!&ndash; Стартер для поддержки кэширования в Spring. &ndash;&gt;-->
+<!--        </dependency>-->
+<!--        <dependency>-->
+<!--            <groupId>org.springframework.boot</groupId>-->
+<!--            <artifactId>spring-boot-starter-data-redis</artifactId> &lt;!&ndash; Стартер для интеграции с Redis, используемого в качестве хранилища кэша. &ndash;&gt;-->
+<!--        </dependency>-->
 
         <!-- Утилиты для разработки -->
         <dependency>
