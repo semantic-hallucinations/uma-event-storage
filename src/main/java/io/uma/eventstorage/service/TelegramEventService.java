@@ -2,6 +2,7 @@ package io.uma.eventstorage.service;
 
 import io.uma.eventstorage.dto.NewTelegramEventDto;
 import io.uma.eventstorage.dto.TelegramEventDto;
+import io.uma.eventstorage.exception.ResourceNotFoundException;
 import io.uma.eventstorage.mapper.TelegramEventMapper;
 import io.uma.eventstorage.model.TelegramEvent;
 import io.uma.eventstorage.model.enums.EventType;
@@ -43,6 +44,7 @@ public class TelegramEventService {
 
     @Transactional(readOnly = true)
     public Page<TelegramEventDto> getFullHistory(Long telegramUserId, int page, int size) {
+        log.info("get history for user: {}, page: {}, size: {}", telegramUserId, page, size);
         Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "createdAt"));
 
         return telegramEventRepository.findByTelegramUserId(telegramUserId, pageable)
@@ -52,6 +54,7 @@ public class TelegramEventService {
 
     @Transactional(readOnly = true)
     public List<TelegramEventDto> getContextForLLM(Long telegramUserId, int limit) {
+        log.info("Get context for llm for user: {}, limit: {}", telegramUserId, limit);
         List<EventType> meaningfulTypes = List.of(
                 EventType.MESSAGE,
                 EventType.COMMAND
@@ -74,6 +77,7 @@ public class TelegramEventService {
 
     @Transactional(readOnly = true)
     public List<TelegramEventDto> findMessagesByKeyword(Long telegramUserId, String keyword) {
+        log.info("find messages for user: {}, keyword: {}", telegramUserId, keyword);
         return telegramEventRepository.findByTelegramUserIdAndContentContainingIgnoreCase(telegramUserId, keyword)
                 .stream()
                 .map(telegramEventMapper::toDto)
@@ -82,18 +86,21 @@ public class TelegramEventService {
 
     @Transactional(readOnly = true)
     public long getEventsCountSince(Long telegramUserId, LocalDateTime sinceDate) {
+        log.info("get events for user: {}, since: {}", telegramUserId, sinceDate);
         return telegramEventRepository.countByTelegramUserIdAndCreatedAtAfter(telegramUserId, sinceDate);
     }
 
     @Transactional(readOnly = true)
     public boolean isUserKnown(Long telegramUserId) {
+        log.info("isUserKnown for user: {}", telegramUserId);
         return telegramEventRepository.existsByTelegramUserId(telegramUserId);
     }
 
     @Transactional(readOnly = true)
     public TelegramEventDto getEventById(UUID id) {
+        log.info("get event by id: {}", id);
         return telegramEventRepository.findById(id)
                 .map(telegramEventMapper::toDto)
-                .orElseThrow(() -> new RuntimeException("Event not found with id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Event not found with id: " + id));
     }
 }
